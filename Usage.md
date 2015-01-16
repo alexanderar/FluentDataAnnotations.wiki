@@ -1,4 +1,6 @@
-Suppose we have a following ViewModel:
+## Usage
+
+For the following ViewModel:
 
     public class UserViewModel
     {
@@ -17,25 +19,30 @@ In order to apply fluent annotations for this model we have to create a class th
         {
             For(m => m.Email)
                .SetReadOnly(true)
-                //setting data type for the field (similar to [DataType(DataType.EmailAddress)] attribute)
+
+                /*Setting data type for the field.
+                 *Similar to using [DataType(DataType.EmailAddress)] attribute.*/
                .SetDataType(DataType.EmailAddress)
-                //setting custom format for the field similar to [DisplayFormat(DataFormatString = "The email is : {0}")]
+
+                /*Setting custom format for the field.
+                 *Similar to using [DisplayFormat(DataFormatString = "The email is : {0}")].*/
                .SetDisplayFormat("The email is : {0}")
-                //setting display name similar to [Display(Name = "Email")] attribute
+
+                /*Setting display name.
+                 *Similar to using [Display(Name = "Email")] attribute.*/
                .SetDisplayName("Email")
 
             For(m => m.Password)
-               .SetDisplayName(Account.UserPasswordLabel) //fetching display name from resources
-               .SetDataType(System.ComponentModel.DataAnnotations.DataType.Password)
-
-
-            this.For(m => m.MobilePhoneConfirmationCode).SetDisplayName(Account.LoginVerification_ConfirmationCodeTitle);
+                //Setting display name from resources
+               .SetDisplayName(Account.UserPasswordLabel) 
+               .SetDataType(DataType.Password)
 
             this.For(m => m.Phone)
+
                  //Phone field will be editable only when current user is in the specific role
-                .SetReadOnly(() => !Thread.CurrentPrincipal.IsInRole("AllowEditPhone")) 
-                .SetDisplayName(Account.UserPhoneLabel)
-                ////Displays the number in the following format original 123456789 => transformed: 123***789
+                .SetReadOnly(() => !Thread.CurrentPrincipal.IsInRole("AllowEditPhone"))
+
+                //Displays the number in the following format original 123456789 => transformed: 123***789
                 .ApplyValueTransform(s => Regex.Replace(s, @"(?<=\d{3})\d(?=\d{3})", "*", RegexOptions.Compiled));
         }
     }
