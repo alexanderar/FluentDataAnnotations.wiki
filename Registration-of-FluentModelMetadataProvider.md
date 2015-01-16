@@ -13,9 +13,9 @@ Example:
        var container = new SimpleContainer();
        
        /*
-        *Registered type has to have the following format: IFluentAnnotation<T> 
-        *where T is a type of view model. For example registration of UserViewModelAnnotations
-        *that contains annotations for UserViewModel class will look like this:
+        * Registered type has to have the following format: IFluentAnnotation<T> 
+        * where T is a type of view model. For example registration of UserViewModelAnnotations
+        * that contains annotations for UserViewModel class will look like this:
         */
        container.Register<IFluentAnnotation<UserViewModel>, UserViewModelAnnotations>();
 
