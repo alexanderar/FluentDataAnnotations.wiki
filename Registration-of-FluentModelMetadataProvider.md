@@ -11,7 +11,8 @@ Example:
     protected void Application_Start()
     {      
        var container = new SimpleContainer();
-
+       
+       /**/
        container.Register<IFluentAnnotation<UserViewModel>, UserViewModelAnnotations>();
 
        ModelMetadataProviders.Current = new FluentModelMetadataProvider(container);
