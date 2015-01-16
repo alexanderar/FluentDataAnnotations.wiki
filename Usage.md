@@ -1,7 +1,5 @@
 ## Usage
 
-For the following ViewModel:
-
     public class UserViewModel
     {
        public string Name{ get; set; }
@@ -10,8 +8,6 @@ For the following ViewModel:
        public string Phone{ get; set; }
        public int Id{ get; set; }
     }
-
-In order to apply fluent annotations for this model we have to create a class that extends generic `FluentDataAnnotation<T>` class where `T` is our ViewModel:
 
     public class UserViewModelAnnotations : FluentDataAnnotation<UserViewModel>
     {
