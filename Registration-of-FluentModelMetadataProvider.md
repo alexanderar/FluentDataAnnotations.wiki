@@ -1,27 +1,32 @@
-In order to use `FluentDataAnnotations`, `FluentModelMetadataProvider`needs to be registered as active MVC `ModelMetadataProvider`:
+In order to use `FluentDataAnnotations`, `FluentModelMetadataProvider`needs to be registered as active MVC `ModelMetadataProvider` inside `Application_Start` method:
 
-     ModelMetadataProviders.Current = new FluentModelMetadataProvider(container);
 
-`FluentModelMetadataProvider` constructor receives an instance of `IContainer`as an argument and uses it for registration and retrieval of fluent annotation classes for different models.
+    protected void Application_Start()
+    { 
+       //... some code ...
 
-Default implementation of `IContainer` interface could be found in `SimpleContainer` class, but it could be easily implemented with a majority of IoC libraries.
+       ModelMetadataProviders.Current = new FluentModelMetadataProvider(container);
+    }
 
-Example:
+`FluentModelMetadataProvider` constructor receives an instance of `IContainer`as an argument and uses it for registration and retrieval of annotation classes for different models.
+
+`SimpleContainer` class provides a simple implementation of `IContainer` interface, but the interface intended to be implemented by adapting containers of exiting IoC libraries. An example of such implementation could be found at `SimpleInjectorAdapter` class from `FluentDataAnnotations.SimpleInjectorAdapter` project which relies on container of [SimpleInjector](https://simpleinjector.org/index.html) IoC library. 
+
+Registration of annotation classes done by registering `IFluentAnnotation<T>` (where T is a type of specific model) and annotation class (the one that extends `FluentDataAnnotation<T>`):
+
+     container.Register<IFluentAnnotation<UserViewModel>, UserViewModelAnnotations>();
+
+Full example:
 
     protected void Application_Start()
     {      
        var container = new SimpleContainer();
        
        /*
-        * Registered type has to have the following format: IFluentAnnotation<T> 
-        * where T is a type of view model. For example registration of UserViewModelAnnotations
-        * that contains annotations for UserViewModel class will look like this:
+        * Registration of UserViewModelAnnotations
+        * that contains annotations for UserViewModel class:
         */
        container.Register<IFluentAnnotation<UserViewModel>, UserViewModelAnnotations>();
 
        ModelMetadataProviders.Current = new FluentModelMetadataProvider(container);
     }
-
-
-
-
