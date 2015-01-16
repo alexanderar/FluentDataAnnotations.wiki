@@ -1,6 +1,4 @@
-## Registration of FluentModelMetadataProvider
-
-In order to use `FluentDataAnnotations`, `FluentModelMetadataProvider`needs to registered as current MVC `ModelMetadataProvider`:
+In order to use `FluentDataAnnotations`, `FluentModelMetadataProvider`needs to be registered as active MVC `ModelMetadataProvider`:
 
      ModelMetadataProviders.Current = new FluentModelMetadataProvider(container);
 
