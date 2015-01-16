@@ -14,7 +14,7 @@ In order to use `FluentDataAnnotations`, `FluentModelMetadataProvider`needs to b
 
 Registration of annotation classes done by registering `IFluentAnnotation<T>` (where T is a type of specific model) and annotation class (the one that extends `FluentDataAnnotation<T>`):
 
-     container.Register<IFluentAnnotation<UserViewModel>, UserViewModelAnnotations>();
+    container.Register<IFluentAnnotation<UserViewModel>, UserViewModelAnnotations>();
 
 Full example:
 
