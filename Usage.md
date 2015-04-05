@@ -7,6 +7,7 @@
        public string Password{ get; set; }
        public string Phone{ get; set; }
        public int Id{ get; set; }
+       public bool AllowEditPhone {get;set;}
     }
 
     public class UserViewModelAnnotations : FluentDataAnnotation<UserViewModel>
@@ -42,3 +43,15 @@
                 .ApplyValueTransform(s => Regex.Replace(s, @"(?<=\d{3})\d(?=\d{3})", "*", RegexOptions.Compiled));
         }
     }
+
+
+### Conditional Annotations
+
+Used to apply annotations conditionally based on result of predicate:
+
+The following code will make `Phone`property read only, in case that `AllowEditPhone `property is set to `false`
+
+     this.When(model => !model.AllowEditPhone,
+     () => {
+         this.For(m => m.Phone).SetReadOnly(false);
+     });
